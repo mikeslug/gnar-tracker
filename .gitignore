@@ -4,3 +4,4 @@ gnar.db
 gnar.db-shm
 gnar.db-wal
 .env
+.claude/
