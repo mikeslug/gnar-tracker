@@ -1,0 +1,6 @@
+node_modules/
+dist/
+gnar.db
+gnar.db-shm
+gnar.db-wal
+.env

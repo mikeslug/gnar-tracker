@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(npm install:*)",
+      "Bash(sleep 1 && curl -s http://localhost:3000/api/leaderboard && echo && curl -s -X POST http://localhost:3000/api/players -H 'Content-Type: application/json' -d '{\"name\":\"TestShredder\"}' && echo && curl -s http://localhost:3000/api/activities | python3 -c \"import sys,json; data=json.load\\(sys.stdin\\); print\\(f'{len\\(data\\)} activities loaded'\\)\")",
+      "Bash(fuser -k 3000/tcp 2>/dev/null; echo \"Port 3000 freed\")",
+      "Bash(npx vite:*)",
+      "Bash(sleep 1 && curl -s http://localhost:3000/ | grep -o '<title>.*</title>' && curl -s http://localhost:3000/api/activities | python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f'{len\\(d\\)} activities loaded'\\)\")",
+      "Bash(curl -s -X POST http://localhost:3000/api/activities -H 'Content-Type: application/json' -d '{\"name\":\"Tree Run\",\"category\":\"line\",\"points\":350,\"description\":\"Navigate through the trees\"}' && echo && curl -s -X DELETE http://localhost:3000/api/activities/30 && echo)",
+      "Bash(fuser -k 3000/tcp 2>/dev/null; rm -f gnar.db gnar.db-wal gnar.db-shm)",
+      "Bash(fuser -k 3000/tcp 2>/dev/null; rm -f gnar.db gnar.db-wal gnar.db-shm && npx vite build 2>&1 | tail -5)"
+    ]
+  }
+}
